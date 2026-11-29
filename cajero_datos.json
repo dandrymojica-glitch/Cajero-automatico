@@ -1,0 +1,26 @@
+{
+    "titulares": [
+        "maria caro"
+    ],
+    "numeros_cuentas": [
+        "0123456789"
+    ],
+    "contraseñas": [
+        "1235"
+    ],
+    "bloqueadas": [
+        false
+    ],
+    "historiales": [
+        [
+            "DEPÓSITO INICIAL: RD$1000.00",
+            "DEPÓSITO: RD$500.00",
+            "DEPÓSITO: RD$500.00",
+            "RETIRO: RD$1000.00",
+            "CAMBIO DE PIN"
+        ]
+    ],
+    "balances": [
+        1000.0
+    ]
+}
