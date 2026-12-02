@@ -102,7 +102,7 @@ def mostrar_historial(historial, cantidad=5):
 
 # Autora: María Luisa
 def cambiar_pin(posicion):
-    print("\nCAMBIAR PIN")
+    print("\n--- CAMBIAR PIN ---")
 
     pin_actual = input("Ingrese su PIN actual: ").strip()
 
