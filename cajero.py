@@ -234,6 +234,7 @@ def menu_cuenta(posicion):
 
 # Autor: Pedro (pantallas y programa principal)
 def pantalla_de_inicio():
+    print()
     print("**********************")
     print("* Pantalla de inicio *")
     print("**********************")
@@ -315,14 +316,22 @@ while True:
             print("Numero de cuenta invalido. Escribe solo digitos.\n")
             continue
 
-        nuevo_pin = input("Crea un pin de 4 digitos: ")
+        pin_valido = False
 
-        if not validar_cuenta(numero_de_cuenta):
-            print("Invalido. Intentelo nuevamente")
-            continue
+        for intento in range(1, 4):
+            nuevo_pin = input("Crea un PIN de 4 dígitos: ")
 
-        if not validar_pin(nuevo_pin):
-            print("PIN Invalido")
+            if validar_pin(nuevo_pin):
+                pin_valido = True
+                break
+
+            print(f"Escribe exactamente 4 dígitos. Intento {intento} de 3.")
+
+        if not pin_valido:
+            print("\nAgotaste los 3 intentos. Volviendo a la pantalla de inicio.")
+            print("Cargando...")
+            import time
+            time.sleep(3)
             continue
 
         print()
