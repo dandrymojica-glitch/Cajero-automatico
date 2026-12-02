@@ -164,12 +164,15 @@ def menu_cuenta(posicion):
             print("Billetes aceptados: RD$100, RD$500, RD$1,000 y RD$2,000.")
             print("--------------------------------------------------------")
             monto = leer_monto("Ingrese el monto a depositar: ")
-              if monto <= 0 or monto % 100 != 0:
+            
+            if monto <= 0 or monto % 100 != 0:
                 print("Este cajero solo acepta depostios en montos de RD$100 en RD100")
                 continue
+                
             print("\n---Introduzca los billetes en la rendija---")
             print("\nSeleccione 'Enter' para indicar 'Listo'")
             input()
+            
             if monto > 20000:
                 print("\nInvalido. Solo se puede depositar montos menores a 20,000")
                 continue
