@@ -149,7 +149,9 @@ def menu_cuenta(posicion):
         opcion_cuenta = input("Seleccione una opción: ")
 
         if opcion_cuenta == "1":
-            print(f"Su balance es: {balances[posicion]:.2f}")
+            print("\n---Consultando Balance---")
+            time.sleep(3)
+            print(f"Su balance es: RD${balances[posicion]:.2f}")
 
         elif opcion_cuenta == "2":
             print("\nNo se aceptan billetes de RD$50")
@@ -168,11 +170,13 @@ def menu_cuenta(posicion):
 
             balances[posicion] = balances[posicion] + monto
             historiales[posicion].append(f"DEPÓSITO {monto:.2f}")
-            print ("\nProcesando su deposito...")
+            print ("Procesando su deposito...")
+            print("__________________________")
             time.sleep(3)
             print("Validando billetes...")
+            print("_____________________")
             time.sleep(5)
-            print(f"Depósito realizado correctamente. Su Balance es: {balances[posicion]:.2f}")
+            print(f"Depósito realizado correctamente. Su Balance es: RD${balances[posicion]:.2f}")
 
         elif opcion_cuenta == "3":
             monto = leer_monto("Ingrese el monto a retirar: ")
@@ -193,11 +197,19 @@ def menu_cuenta(posicion):
             balances[posicion] = balances[posicion] - monto
             historiales[posicion].append(f"RETIRO {monto:.2f}")
 
-            print("Retiro realizado. Billetes entregados:")
+            print("_______________________")
+            print("Procesando su retiro...")
+            print("_______________________")
+            time.sleep(5)
+            print("__________________________________________________________________")
+            print("Retiro realizado correctamente. Retire los billetes de la rendija.")
+            print("__________________________________________________________________")
+            print()
+            print("Billetes entregados:")
             for indice in range(len(denominaciones)):
-                print(f"Billetes de {denominaciones[indice]}: {cantidades[indice]}")
-
-            print(f"Balance restante: {balances[posicion]:.2f}")
+                print(f"Billetes de RD${denominaciones[indice]}: {cantidades[indice]}")
+            print()
+            print(f"Balance restante: RD${balances[posicion]:.2f}")
 
         # Autor: Dandris (transferencia e historial)
         elif opcion_cuenta == "4":
