@@ -206,10 +206,10 @@ def menu_cuenta(posicion):
             print("__________________________________________________________________")
             print()
             print("Billetes entregados:")
-            for indice in range(len(denominaciones)):
-                print(f"Billetes de RD${denominaciones[indice]}: {cantidades[indice]}")
+            for indice in range(len(denominaciones)): # Para cada posicion de la lista de denominaciones
+                print(f"Billetes de RD${denominaciones[indice]}: {cantidades[indice]}") # Muestra el valor de los billetes y cuantos se entregan
             print()
-            print(f"Balance restante: RD${balances[posicion]:.2f}")
+            print(f"Balance restante: RD${balances[posicion]:.2f}") # muestra el numero con dos decimales
 
         # Autor: Dandris (transferencia e historial)
         elif opcion_cuenta == "4":
