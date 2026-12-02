@@ -138,6 +138,8 @@ def menu_cuenta(posicion):
     # Menú de la cuenta
     while True:
         print()
+        print("----- Menu de la cuenta -----")
+        print()
         print("1 - Consultar balance")
         print("2 - Depositar")
         print("3 - Retirar")
@@ -325,7 +327,7 @@ while True:
         print()
         print("Para completar el registro. Debe de realizar un deposito inicial")
         print("_____________________________________________________________\n")
-        print("Presione Enter para continuar")
+        print("Presione 'Enter' para continuar")
         input()
         print("Seleccione una de las opciones para hacer el deposito\n")
 
@@ -350,10 +352,11 @@ while True:
                 print("Cargando....")
                 import time
                 time.sleep(5)
-                print()
-                print("Su deposito fue realiza correctamente a la cuenta\n")
+                print("_________________________________________________")
+                print("Su deposito fue realiza correctamente a la cuenta")
+                print("_________________________________________________")
                 deposito_inicial = deposito_inicial + 2000
-                input("Presione 'enter' para ir hacia atras\n")
+                input("Presione 'enter' para continuar")
 
 
             elif opcion == 2:
@@ -363,11 +366,11 @@ while True:
                 print("Cargando....")
                 import time
                 time.sleep(5)
-                print()
-                print("Su deposito fue realiza correctamente\n")
+                print("_________________________________________________")
+                print("Su deposito fue realiza correctamente a la cuenta")
+                print("_________________________________________________")
                 deposito_inicial = deposito_inicial + 1000
-                input("Presione 'enter' para ir hacia atras\n")
-
+                input("Presione 'enter' para continuar")
 
             elif opcion == 3:
                 print("---Introduzca los billetes en la rendija---\n")
@@ -376,10 +379,11 @@ while True:
                 print("Cargando....")
                 import time
                 time.sleep(5)
-                print()
-                print("Su deposito fue realiza correctamente\n")
+                print("_________________________________________________")
+                print("Su deposito fue realiza correctamente a la cuenta")
+                print("_________________________________________________")
                 deposito_inicial = deposito_inicial + 500
-                input("Presione 'enter' para ir hacia atras\n")
+                input("Presione 'enter' para continuar")
 
 
             elif opcion == 4:
@@ -389,10 +393,11 @@ while True:
                 print("Cargando....")
                 import time
                 time.sleep(5)
-                print()
-                print("Su deposito fue realiza correctamente\n")
+                print("_________________________________________________")
+                print("Su deposito fue realiza correctamente a la cuenta")
+                print("_________________________________________________")
                 deposito_inicial = deposito_inicial + 200
-                input("Presione 'enter' para ir hacia atras\n")
+                input("Presione 'enter' para continuar")
 
 
             elif opcion == 5:
@@ -402,10 +407,11 @@ while True:
                 print("Cargando....\n")
                 import time
                 time.sleep(5)
-                print()
-                print("Su deposito fue realiza correctamente\n")
+                print("_________________________________________________")
+                print("Su deposito fue realiza correctamente a la cuenta")
+                print("_________________________________________________")
                 deposito_inicial = deposito_inicial + 100
-                input("Presione 'enter' para ir hacia atras\n")
+                input("Presione 'enter' para continuar")
 
 
             elif opcion == 0:
@@ -416,6 +422,7 @@ while True:
                 continue
 
             deposito_realizado = True
+            break
 
         if deposito_realizado:
             titulares.append(nuevo_usuario)
@@ -424,7 +431,9 @@ while True:
             bloqueadas.append(False)
             balances.append(deposito_inicial)
             historiales.append([f"DEPÓSITO INICIAL {deposito_inicial:.2f}"])
-            print("Cuenta registrada correctamente.")
-
+            print("\nCuenta registrada correctamente.")
+            posicion = len(numeros_cuentas) - 1
+            menu_cuenta(posicion)
+            
     elif choice == 3:
         break
