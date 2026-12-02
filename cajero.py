@@ -10,6 +10,7 @@ bloqueadas = []
 historiales = []
 balances = []
 
+DEPOSITO_MINIMO = 500
 LIMITE_RETIRO = 20000
 denominaciones = [2000, 1000, 500, 200, 100]
 
@@ -90,7 +91,7 @@ def transferir(numeros_cuenta, balances, historiales, origen):
     historiales[origen].append(f"TRANSFERENCIA ENVIADA {monto:.2f} A {numeros_cuenta[destino]}")
     historiales[destino].append(f"TRANSFERENCIA RECIBIDA {monto:.2f} DE {numeros_cuenta[origen]}")
     print(f"\nTransferencia por el monto de RD${monto:.2f} fue realizada con éxito.")
-    print("-----------------------------------------------------------------")
+    print("----------------------------------------------------------------")
 
 def mostrar_historial(historial, cantidad=5):
     if len(historial) == 0:
@@ -153,13 +154,19 @@ def menu_cuenta(posicion):
 
         if opcion_cuenta == "1":
             print("\n---Consultando Balance---")
+            import time
             time.sleep(3)
             print(f"Su balance es: RD${balances[posicion]:.2f}")
 
         elif opcion_cuenta == "2":
-            print("\nNo se aceptan billetes de RD$50")
+            print("\nNo se aceptan billetes de RD$50 ni monedas")
             print()
+            print("Billetes aceptados: RD$100, RD$500, RD$1,000 y RD$2,000.")
+            print("--------------------------------------------------------")
             monto = leer_monto("Ingrese el monto a depositar: ")
+              if monto <= 0 or monto % 100 != 0:
+                print("Este cajero solo acepta depostios en montos de RD$100 en RD100")
+                continue
             print("\n---Introduzca los billetes en la rendija---")
             print("\nSeleccione 'Enter' para indicar 'Listo'")
             input()
@@ -175,9 +182,11 @@ def menu_cuenta(posicion):
             historiales[posicion].append(f"DEPÓSITO {monto:.2f}")
             print ("Procesando su deposito...")
             print("__________________________")
+            import time
             time.sleep(3)
             print("Validando billetes...")
             print("_____________________")
+            import time
             time.sleep(5)
             print(f"Depósito realizado correctamente. Su Balance es: RD${balances[posicion]:.2f}")
 
@@ -203,6 +212,7 @@ def menu_cuenta(posicion):
             print("_______________________")
             print("Procesando su retiro...")
             print("_______________________")
+            import time
             time.sleep(5)
             print("__________________________________________________________________")
             print("Retiro realizado correctamente. Retire los billetes de la rendija.")
@@ -253,8 +263,6 @@ def pantalla_de_depositos():
     print("1 - 2,000")
     print("2 - 1,000")
     print("3 - 500")
-    print("4 - 200")
-    print("5 - 100")
     print("0 - salir")
 
 
@@ -315,7 +323,11 @@ while True:
         if not validar_cuenta(numero_de_cuenta): # Si el numero de cuenta no es valido
             print("Numero de cuenta invalido. Escribe solo digitos.\n")
             continue
-
+        
+        if buscar_cuenta(numeros_cuentas, numero_de_cuenta) != -1:
+            print("Este número de teléfono ya está asociado a una cuenta. Ingresa un número diferente para registrarte.")
+            continue
+            
         pin_valido = False
 
         for intento in range(1, 4):
@@ -349,8 +361,8 @@ while True:
             opcion = input("Seleccione una denominación: ").strip() # Lee la opción y quita los espacios de los extremos». Si escribes solo un espacio, queda un texto vacío.
             print()
 
-            if opcion not in ("0", "1", "2", "3", "4", "5"): # Si lo escrito no está entre las opciones permitidas
-                print("Opcion invalida. Elige un numero del 0 al 5\n") # Muestra el aviso y vuele a pedir una opcion ene l menu de denominaciones
+            if opcion not in ("0", "1", "2", "3"): # Si lo escrito no está entre las opciones permitidas
+                print("Opcion invalida. Elige un numero del 0 al 3\n") # Muestra el aviso y vuele a pedir una opcion ene l menu de denominaciones
                 continue
 
             opcion = int(opcion) # Convierte a entero la opcion ya validada
@@ -394,35 +406,6 @@ while True:
                 print("_________________________________________________")
                 deposito_inicial = deposito_inicial + 500
                 input("Presione 'enter' para continuar")
-
-
-            elif opcion == 4:
-                print("---Introduzca los billetes en la rendija---\n")
-                print("Seleccione 'Enter' para indicar 'Listo'")
-                input()
-                print("Cargando....")
-                import time
-                time.sleep(5)
-                print("_________________________________________________")
-                print("Su deposito fue realiza correctamente a la cuenta")
-                print("_________________________________________________")
-                deposito_inicial = deposito_inicial + 200
-                input("Presione 'enter' para continuar")
-
-
-            elif opcion == 5:
-                print("---Introduzca los billetes en la rendija---\n")
-                print("Seleccione 'Enter' para indicar 'Listo'")
-                input()
-                print("Cargando....\n")
-                import time
-                time.sleep(5)
-                print("_________________________________________________")
-                print("Su deposito fue realiza correctamente a la cuenta")
-                print("_________________________________________________")
-                deposito_inicial = deposito_inicial + 100
-                input("Presione 'enter' para continuar")
-
 
             elif opcion == 0:
                 break
