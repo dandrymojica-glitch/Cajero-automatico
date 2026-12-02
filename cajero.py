@@ -89,13 +89,14 @@ def transferir(numeros_cuenta, balances, historiales, origen):
     balances[destino] += monto
     historiales[origen].append(f"TRANSFERENCIA ENVIADA {monto:.2f} A {numeros_cuenta[destino]}")
     historiales[destino].append(f"TRANSFERENCIA RECIBIDA {monto:.2f} DE {numeros_cuenta[origen]}")
-    print(f"Transferencia de {monto:.2f} realizada con éxito.")
+    print(f"\nTransferencia por el monto de RD${monto:.2f} fue realizada con éxito.")
+    print("-----------------------------------------------------------------")
 
 def mostrar_historial(historial, cantidad=5):
     if len(historial) == 0:
         print("No hay transacciones registradas.")
         return
-    print(f"--- Últimas {cantidad} transacciones ---")
+    print(f"\n--- Últimas {cantidad} transacciones ---")
     for movimiento in historial[-cantidad:]:
         print(movimiento)
 
