@@ -1,17 +1,20 @@
-# ===== CONSTANTES =====
-MAX_INTENTOS_PIN = 3
-LIMITE_RETIRO = 20000
-DEPOSITO_MINIMO = 500
-DENOMINACIONES = [2000, 1000, 500, 200, 100]
+# Autores: Pedro, Dandris y María Luisa
 
-# ===== LISTAS PARALELAS =====
+# Datos en común (Pedro y Dandris)
+# Listas y datos del cajero
+
 titulares = []
-numeros_cuenta = []
-pines = []
-balances = []
+numeros_cuentas = []
+contraseñas = []
 bloqueadas = []
 historiales = []
+balances = []
 
+LIMITE_RETIRO = 20000
+denominaciones = [2000, 1000, 500, 200, 100]
+
+
+# Autor: Pedro
 # Funciones de validación y búsqueda
 
 def validar_pin(pin):
@@ -26,7 +29,7 @@ def validar_pin(pin):
 
 
 def validar_cuenta(cuenta):
-    return cuenta.isdigit() and len(cuenta) <= 30
+    return cuenta.isdigit() and len(cuenta) == 10
 
 
 def buscar_cuenta(numeros_cuentas, cuenta):
@@ -61,48 +64,8 @@ def desglosar_billetes(monto, denominaciones):
 
     return cantidades
 
-# ===== OPERACIONES =====
 
-def depositar(balances, historiales, i):
-    monto = leer_monto("Ingrese el monto a depositar: ")
-
-    if monto <= 0:
-        print("El depósito debe ser mayor que cero.")
-        return
-
-    balances[i] = balances[i] + monto
-    historiales[i].append(f"DEPÓSITO {monto:.2f}")
-    print(f"Depósito realizado. Balance: {balances[i]:.2f}")
-
-
-def retirar(balances, historiales, i):
-    monto = leer_monto("Ingrese el monto a retirar: ")
-
-    if monto <= 0 or monto % 100 != 0:
-        print("El retiro debe ser un múltiplo positivo de 100.")
-        return
-
-    if monto > balances[i]:
-        print("Balance insuficiente.")
-        return
-
-    if monto > LIMITE_RETIRO:
-        print(f"El límite por retiro es {LIMITE_RETIRO}.")
-        return
-
-    cantidades = desglosar_billetes(int(monto), DENOMINACIONES)
-    balances[i] = balances[i] - monto
-
-    historiales[i].append(f"RETIRO {monto:.2f}")
-
-    print("Retiro realizado. Billetes entregados:")
-    for indice in range(len(DENOMINACIONES)):
-        print(f"Billetes de {DENOMINACIONES[indice]}: {cantidades[indice]}")
-
-    print(f"Balance restante: {balances[i]:.2f}")
-
-
-# --- Transferir y historial (Dandris) ---
+# Autor: Dandris
 def transferir(numeros_cuenta, balances, historiales, origen):
     numero_destino = input("Número de cuenta destino: ")
     destino = buscar_cuenta(numeros_cuenta, numero_destino)
@@ -115,6 +78,9 @@ def transferir(numeros_cuenta, balances, historiales, origen):
         return
 
     monto = leer_monto("Monto a transferir: ")
+    if monto <= 0:
+        print("Ingrese un monto mayor que cero.")
+        return
     if monto > balances[origen]:
         print("Saldo insuficiente.")
         return
@@ -133,227 +99,7 @@ def mostrar_historial(historial, cantidad=5):
     for movimiento in historial[-cantidad:]:
         print(movimiento)
 
-# ===== MENÚ DE LA CUENTA =====
-def menu_cuenta(i):
-    while True:
-        print("\n1. Balance  2. Depositar  3. Retirar  4. Transferir")
-        print("5. Historial  6. Cambiar PIN  7. Cerrar sesión")
-        opcion = input("Opción: ")
-        if opcion == "1":
-            print(f"Su balance es: {balances[i]:.2f}")
-        elif opcion == "2":
-            depositar(balances, historiales, i)
-        elif opcion == "3":
-            retirar(balances, historiales, i)
-        elif opcion == "4":
-            transferir(numeros_cuenta, balances, historiales, i)
-        elif opcion == "5":
-            mostrar_historial(historiales[i])
-        elif opcion == "6":
-            pass  # PENDIENTE
-        elif opcion == "7":
-            break
-
-# ===== MENÚ PRINCIPAL =====
-def pantalla_de_inicio():
-    print("**********************")
-    print("* Pantalla de inicio *")
-    print("**********************")
-    print()
-    print("1 - Iniciar sesion")
-    print("2 - Registrarse")
-    print("3 - salir")
-    print()
-
-
-def pantalla_de_depositos():
-    print("**************************")
-    print("* Menú de Denominaciones *")
-    print("**************************")
-    print()
-    print("1 - 2,000")
-    print("2 - 1,000")
-    print("3 - 500")
-    print("4 - 200")
-    print("5 - 100")
-    print("0 - salir")
-
-
-while True:
-    pantalla_de_inicio()
-    choice = int(input("Seleccione una opcion: "))
-
-    # Para iniciar sesión
-    if choice == 1:
-        while True:
-            cuenta = input("Ingrese su numero de cuenta: ")
-            if validar_cuenta(cuenta):
-                break
-
-            print("Cuenta invalida")
-            print()
-
-        posicion = buscar_cuenta(numeros_cuenta, cuenta)
-        if posicion == -1:
-            print()
-            print("Esa cuenta no está registrada.\n")
-            continue
-
-        if bloqueadas[posicion]:
-            print("Esta cuenta está bloqueada.")
-            continue
-
-        for intento in range(1, MAX_INTENTOS_PIN + 1):
-            pin = input("Ingrese su clave: ")
-
-            if pin == pines[posicion]:
-                print(f"Bienvenido, {titulares[posicion]}")
-
-                menu_cuenta(posicion)
-                break
-
-            print("PIN incorrecto")
-
-            if intento == MAX_INTENTOS_PIN:
-                bloqueadas[posicion] = True
-                print("Cuenta bloqueada.")
-
-    # Para registrarse
-    elif choice == 2:
-        nuevo_usuario = input("Ingrese su nombre completo: ")
-        numero_de_cuenta = input("Ingrese el numero de cuenta: ")
-        nuevo_pin = input("Crea un pin de 4 digitos: ")
-
-        if not validar_cuenta(numero_de_cuenta):
-            print("Invalido")
-            continue
-
-        if buscar_cuenta(numeros_cuenta, numero_de_cuenta) != -1:
-            print("Ese número de cuenta ya está registrado.")
-            continue
-
-        if not validar_pin(nuevo_pin):
-            print("PIN Invalido")
-            continue
-
-        print()
-        print("Para completar el registro. Debe de realizar un deposito inicial")
-        print("_____________________________________________________________\n")
-        print("Presione Enter para continuar")
-        input()
-        print("Seleccione una de las opciones para hacer el deposito\n")
-
-        deposito_realizado = False
-        deposito_inicial = 0
-
-        while True:
-            pantalla_de_depositos()
-            opcion = int(input("Seleccione una denominación: \n"))
-            print()
-
-            if opcion == 1:
-                print("Introduzca los billetes en la rendija\n")
-                print("Seleccione 'Enter' para indicar 'Listo'")
-                input()
-                print("Cargando....")
-                import time
-                time.sleep(5)
-                print()
-                print("Su deposito fue realiza correctamente\n")
-                deposito_inicial = deposito_inicial + 2000
-                input("Presione enter para continuar\n")
-                presionar1 = int(input("Presione 1 para ir al menu de denominaciones: "))
-
-            elif opcion == 2:
-                print("Introduzca los billetes en la rendija\n")
-                print("Seleccione 'Enter' para indicar 'Listo'")
-                input()
-                print("Cargando....")
-                import time
-                time.sleep(5)
-                print()
-                print("Su deposito fue realiza correctamente\n")
-                deposito_inicial = deposito_inicial + 1000
-                input("Presione enter para continuar\n")
-                presionar2 = int(input("Presione 1 para ir al menu de denominaciones: "))
-
-            elif opcion == 3:
-                print("Introduzca los billetes en la rendija\n")
-                print("Seleccione 'Enter' para indicar 'Listo'")
-                input()
-                print("Cargando....")
-                import time
-                time.sleep(5)
-                print()
-                print("Su deposito fue realiza correctamente\n")
-                deposito_inicial = deposito_inicial + 500
-                input("Presione enter para continuar\n")
-                presionar3 = int(input("Presione 1 para ir al menu de denominaciones: "))
-
-            elif opcion == 4:
-                print("Introduzca los billetes en la rendija\n")
-                print("Seleccione 'Enter' para indicar 'Listo'")
-                input()
-                print("Cargando....")
-                import time
-                time.sleep(5)
-                print()
-                print("Su deposito fue realiza correctamente\n")
-                deposito_inicial = deposito_inicial + 200
-                input("Presione enter para continuar\n")
-                presionar4 = int(input("Presione 1 para ir al menu de denominaciones: "))
-
-            elif opcion == 5:
-                print("Introduzca los billetes en la rendija\n")
-                print("Seleccione 'Enter' para indicar 'Listo'")
-                input()
-                print("Cargando....\n")
-                import time
-                time.sleep(5)
-                print()
-                print("Su deposito fue realiza correctamente\n")
-                deposito_inicial = deposito_inicial + 100
-                input("Presione enter para continuar\n")
-                presionar5 = int(input("Presione 1 para ir al menu de denominaciones: "))
-
-            elif opcion == 0:
-                break
-
-            else:
-                print("Opción inválida")
-                continue
-
-            deposito_realizado = True
-
-        if deposito_realizado:
-            titulares.append(nuevo_usuario)
-            numeros_cuenta.append(numero_de_cuenta)
-            pines.append(nuevo_pin)
-            bloqueadas.append(False)
-            balances.append(deposito_inicial)
-            historiales.append([f"DEPÓSITO INICIAL {deposito_inicial:.2f}"])
-            print("Cuenta registrada correctamente.")
-
-    elif choice == 3:
-        break
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-MARIA LUISA PARTE 6 Y 7
-
-# CAMBIAR PIN
-
+# Autora: María Luisa
 def cambiar_pin(posicion):
     print("\nCAMBIAR PIN")
 
@@ -383,17 +129,15 @@ def cambiar_pin(posicion):
         contraseñas[posicion] = nuevo_pin
         historiales[posicion].append("CAMBIO DE PIN")
 
-        guardar_datos()
-
         print("PIN cambiado correctamente.")
         break
 
 
-# MENÚ DE LA CUENTA
-
+# Menú de la cuenta (Pedro, Dandris y María Luisa)
 def menu_cuenta(posicion):
+    # Menú de la cuenta
     while True:
-        print("\nMENÚ DE LA CUENTA")
+        print()
         print("1 - Consultar balance")
         print("2 - Depositar")
         print("3 - Retirar")
@@ -402,72 +146,273 @@ def menu_cuenta(posicion):
         print("6 - Cambiar PIN")
         print("7 - Cerrar sesión")
 
-        opcion = input("Seleccione una opción: ").strip()
+        opcion_cuenta = input("Seleccione una opción: ")
 
-        if opcion == "1":
-            consultar_balance(posicion)
+        if opcion_cuenta == "1":
+            print(f"Su balance es: {balances[posicion]:.2f}")
 
-        elif opcion == "2":
-            depositar(posicion)
+        elif opcion_cuenta == "2":
+            print("\nNo se aceptan billetes de RD$50")
+            print()
+            monto = leer_monto("Ingrese el monto a depositar: ")
+            print("\n---Introduzca los billetes en la rendija---")
+            print("\nSeleccione 'Enter' para indicar 'Listo'")
+            input()
+            if monto > 20000:
+                print("\nInvalido. Solo se puede depositar montos menores a 20,000")
+                continue
 
-        elif opcion == "3":
-            retirar(posicion)
+            elif monto <= 0:
+                print("El depósito debe ser mayor que cero.")
+                continue
 
-        elif opcion == "4":
+            balances[posicion] = balances[posicion] + monto
+            historiales[posicion].append(f"DEPÓSITO {monto:.2f}")
+            print ("\nProcesando su deposito...")
+            time.sleep(3)
+            print("Validando billetes...")
+            time.sleep(5)
+            print(f"Depósito realizado correctamente. Su Balance es: {balances[posicion]:.2f}")
+
+        elif opcion_cuenta == "3":
+            monto = leer_monto("Ingrese el monto a retirar: ")
+
+            if monto <= 0 or monto % 100 != 0:
+                print("Ingresa un monto mayor que cero que termine en 00, como RD$100, RD$500 o RD$1,200.")
+                continue
+
+            if monto > balances[posicion]:
+                print("Balance insuficiente.")
+                continue
+
+            if monto > LIMITE_RETIRO:
+                print(f"El límite por retiro es {LIMITE_RETIRO}.")
+                continue
+
+            cantidades = desglosar_billetes(int(monto), denominaciones)
+            balances[posicion] = balances[posicion] - monto
+            historiales[posicion].append(f"RETIRO {monto:.2f}")
+
+            print("Retiro realizado. Billetes entregados:")
+            for indice in range(len(denominaciones)):
+                print(f"Billetes de {denominaciones[indice]}: {cantidades[indice]}")
+
+            print(f"Balance restante: {balances[posicion]:.2f}")
+
+        # Autor: Dandris (transferencia e historial)
+        elif opcion_cuenta == "4":
             transferir(numeros_cuentas, balances, historiales, posicion)
-
-        elif opcion == "5":
+        elif opcion_cuenta == "5":
             mostrar_historial(historiales[posicion])
 
-        elif opcion == "6":
+        # Autora: María Luisa (cambio de PIN y cierre de sesión)
+        elif opcion_cuenta == "6":
             cambiar_pin(posicion)
-
-        elif opcion == "7":
+        elif opcion_cuenta == "7":
             print("\nSu sesión ha finalizado correctamente.")
             print("Gracias por utilizar nuestro cajero automático.")
-            return False
+            break
 
         else:
-            print("Opción inválida.")
+            print("Opción inválida")
 
 
-# PANTALLA DE INICIO
-
+# Autor: Pedro (pantallas y programa principal)
 def pantalla_de_inicio():
-    print("\nPANTALLA DE INICIO")
-    print("1 - Iniciar sesión")
-    print("2 - Crear cuenta")
-    print("3 - Salir")
+    print("**********************")
+    print("* Pantalla de inicio *")
+    print("**********************")
+    print()
+    print("1 - Iniciar sesion")
+    print("2 - Registrarse")
+    print("3 - salir")
+    print()
 
 
-# PROGRAMA PRINCIPAL
+def pantalla_de_depositos():
+    print("**************************")
+    print("* Menú de Denominaciones *")
+    print("**************************")
+    print()
+    print("1 - 2,000")
+    print("2 - 1,000")
+    print("3 - 500")
+    print("4 - 200")
+    print("5 - 100")
+    print("0 - salir")
 
-cargar_datos()
 
 while True:
     pantalla_de_inicio()
+    choice = input("Seleccione una opcion: ").strip()
 
-    opcion = input("Seleccione una opción: ").strip()
+    if choice not in ("1", "2", "3"):
+        print("Opcion invalida. Elige 1, 2 o 3\n")
+        continue
 
-    if opcion == "1":
-        posicion = iniciar_sesion(
-            numeros_cuentas,
-            contraseñas,
-            bloqueadas
-        )
+    choice = int(choice) # Convierte la opcion a entero despues de validarla
 
-        if posicion != -1:
-            resultado = menu_cuenta(posicion)
-
-            if resultado == False:
+    # Para iniciar sesión
+    if choice == 1:
+        while True:
+            cuenta = input("Ingrese su numero de cuenta: ") # Numero de cuenta es el numero de telefono
+            if validar_cuenta(cuenta):
                 break
 
-    elif opcion == "2":
-        crear_cuenta()
+            print("Cuenta invalida")
+            print()
 
-    elif opcion == "3":
-        print("\nGracias por utilizar nuestro cajero automático.")
+        posicion = buscar_cuenta(numeros_cuentas, cuenta)
+        if posicion == -1:
+            print()
+            print("Esa cuenta no está registrada.\n")
+            continue
+
+        if bloqueadas[posicion]:
+            print("Esta cuenta está bloqueada.")
+            continue
+
+        for intento in range(1, 4):
+            pin = input("Ingrese su clave: ")
+
+            if pin == contraseñas[posicion]:
+                print(f"Bienvenido, {titulares[posicion]}")
+
+                menu_cuenta(posicion)
+
+                break
+
+            print("PIN incorrecto")
+
+            if intento == 3:
+                bloqueadas[posicion] = True
+                print("Cuenta bloqueada.")
+
+    # Para registrarse
+    elif choice == 2:
+        nuevo_usuario = input("Ingrese su nombre completo: ")
+        if not nuevo_usuario.replace(" ", "").isalpha(): # Si el nombre, al quitarle los espacios, no está formado solo por letras, muestra el print
+            print("Nombre Invalido. Escribe solo letras y espacios.\n")
+            continue
+
+        numero_de_cuenta = input("Ingrese el numero de cuenta: ")
+        if not validar_cuenta(numero_de_cuenta): # Si el numero de cuenta no es valido
+            print("Numero de cuenta invalido. Escribe solo digitos.\n")
+            continue
+
+        nuevo_pin = input("Crea un pin de 4 digitos: ")
+
+        if not validar_cuenta(numero_de_cuenta):
+            print("Invalido. Intentelo nuevamente")
+            continue
+
+        if not validar_pin(nuevo_pin):
+            print("PIN Invalido")
+            continue
+
+        print()
+        print("Para completar el registro. Debe de realizar un deposito inicial")
+        print("_____________________________________________________________\n")
+        print("Presione Enter para continuar")
+        input()
+        print("Seleccione una de las opciones para hacer el deposito\n")
+
+        deposito_realizado = False
+        deposito_inicial = 0
+
+        while True:
+            pantalla_de_depositos()
+            opcion = input("Seleccione una denominación: ").strip() # Lee la opción y quita los espacios de los extremos». Si escribes solo un espacio, queda un texto vacío.
+            print()
+
+            if opcion not in ("0", "1", "2", "3", "4", "5"): # Si lo escrito no está entre las opciones permitidas
+                print("Opcion invalida. Elige un numero del 0 al 5\n") # Muestra el aviso y vuele a pedir una opcion ene l menu de denominaciones
+                continue
+
+            opcion = int(opcion) # Convierte a entero la opcion ya validada
+
+            if opcion == 1:
+                print("---Introduzca los billetes en la rendija---\n")
+                print("Seleccione 'Enter' para indicar 'Listo'")
+                input()
+                print("Cargando....")
+                import time
+                time.sleep(5)
+                print()
+                print("Su deposito fue realiza correctamente a la cuenta\n")
+                deposito_inicial = deposito_inicial + 2000
+                input("Presione 'enter' para ir hacia atras\n")
+
+
+            elif opcion == 2:
+                print("---Introduzca los billetes en la rendija---\n")
+                print("Seleccione 'Enter' para indicar 'Listo'")
+                input()
+                print("Cargando....")
+                import time
+                time.sleep(5)
+                print()
+                print("Su deposito fue realiza correctamente\n")
+                deposito_inicial = deposito_inicial + 1000
+                input("Presione 'enter' para ir hacia atras\n")
+
+
+            elif opcion == 3:
+                print("---Introduzca los billetes en la rendija---\n")
+                print("Seleccione 'Enter' para indicar 'Listo'")
+                input()
+                print("Cargando....")
+                import time
+                time.sleep(5)
+                print()
+                print("Su deposito fue realiza correctamente\n")
+                deposito_inicial = deposito_inicial + 500
+                input("Presione 'enter' para ir hacia atras\n")
+
+
+            elif opcion == 4:
+                print("---Introduzca los billetes en la rendija---\n")
+                print("Seleccione 'Enter' para indicar 'Listo'")
+                input()
+                print("Cargando....")
+                import time
+                time.sleep(5)
+                print()
+                print("Su deposito fue realiza correctamente\n")
+                deposito_inicial = deposito_inicial + 200
+                input("Presione 'enter' para ir hacia atras\n")
+
+
+            elif opcion == 5:
+                print("---Introduzca los billetes en la rendija---\n")
+                print("Seleccione 'Enter' para indicar 'Listo'")
+                input()
+                print("Cargando....\n")
+                import time
+                time.sleep(5)
+                print()
+                print("Su deposito fue realiza correctamente\n")
+                deposito_inicial = deposito_inicial + 100
+                input("Presione 'enter' para ir hacia atras\n")
+
+
+            elif opcion == 0:
+                break
+
+            else:
+                print("Opción inválida")
+                continue
+
+            deposito_realizado = True
+
+        if deposito_realizado:
+            titulares.append(nuevo_usuario)
+            numeros_cuentas.append(numero_de_cuenta)
+            contraseñas.append(nuevo_pin)
+            bloqueadas.append(False)
+            balances.append(deposito_inicial)
+            historiales.append([f"DEPÓSITO INICIAL {deposito_inicial:.2f}"])
+            print("Cuenta registrada correctamente.")
+
+    elif choice == 3:
         break
-
-    else:
-        print("Opción inválida. Seleccione 1, 2 o 3.")
